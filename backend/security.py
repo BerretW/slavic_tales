@@ -9,7 +9,8 @@ SECRET_KEY = os.getenv("SECRET_KEY", "supersecretkey123456")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # 1 den
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# ZMĚNA: Používáme argon2 místo bcrypt
+pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
 
 def verify_password(plain_password, hashed_password):
     return pwd_context.verify(plain_password, hashed_password)

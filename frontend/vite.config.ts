@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
       server: {
         port: 3000,
         host: '0.0.0.0',
+        // PŘIDÁNO: Povolení konkrétní domény (nebo použijte true pro povolení všech)
+        allowedHosts: ['cloud.appartus.cz', 'localhost', '127.0.0.1'],
       },
       plugins: [react()],
       define: {
