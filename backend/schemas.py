@@ -1,9 +1,25 @@
 from pydantic import BaseModel
 from typing import List, Dict, Optional, Any
 
-class UserLogin(BaseModel):
+# --- AUTH SCHEMAS ---
+class UserBase(BaseModel):
     username: str
 
+class UserCreate(UserBase):
+    password: str
+
+class UserLogin(UserBase):
+    password: str
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    username: Optional[str] = None
+    user_id: Optional[int] = None
+
+# --- GAME SCHEMAS ---
 class ResourceSet(BaseModel):
     wood: float
     clay: float
@@ -47,7 +63,7 @@ class GameState(BaseModel):
 class UpgradeRequest(BaseModel):
     buildingId: str
     type: str
-    time: int # sekund
+    time: int
     cost: ResourceSet
 
 class TrainRequest(BaseModel):

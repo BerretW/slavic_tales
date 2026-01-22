@@ -5,3 +5,6 @@ psycopg2-binary
 pydantic
 pydantic-settings
 google-generativeai
+passlib[bcrypt]
+python-jose[cryptography]
+python-multipart
