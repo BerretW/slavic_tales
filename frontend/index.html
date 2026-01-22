@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slovanská Válka: Ozvěny</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap');
+      
+      :root {
+        --color-parchment: #d4c5a7;
+        --color-parchment-dark: #bda885;
+        --color-dark-wood: #3e2723;
+        --color-blood: #7f1d1d;
+        --color-magic: #0f172a;
+      }
+
+      body {
+        font-family: 'Lato', sans-serif;
+        /* Darker, grittier background */
+        background-color: #1a1a1a;
+        background-image: url('https://www.transparenttextures.com/patterns/dark-leather.png'), linear-gradient(to bottom, #2c2c2c 0%, #1a1a1a 100%);
+        background-attachment: fixed;
+        color: #e2e2e2;
+        overflow-x: hidden;
+      }
+      
+      h1, h2, h3, h4, h5, h6, .game-font {
+        font-family: 'Cinzel', serif;
+      }
+      
+      /* Parchment / Paper Style for UI Boxes - Darker Theme */
+      .parchment-box {
+        background-color: #e6dec8;
+        background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+        border: 2px solid #5c4d3c;
+        border-radius: 4px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        color: #3e2723;
+        position: relative;
+      }
+      .parchment-header {
+        background: #3e2723;
+        border-bottom: 2px solid #5c4d3c;
+        padding: 6px 12px;
+        font-family: 'Cinzel', serif;
+        font-weight: bold;
+        color: #e6dec8;
+        text-shadow: 1px 1px 0 #000;
+        border-radius: 2px 2px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .parchment-content {
+        padding: 12px;
+        font-size: 0.9rem;
+        color: #2a2a2a;
+      }
+
+      /* Buttons */
+      .btn-primary {
+        background: linear-gradient(to bottom, #7f1d1d, #450a0a);
+        border: 1px solid #991b1b;
+        color: #fee2e2;
+        font-family: 'Cinzel', serif;
+        transition: all 0.2s;
+      }
+      .btn-primary:hover {
+        filter: brightness(1.2);
+        box-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
+      }
+
+      /* Game Slot Styles */
+      .game-slot {
+        transition: transform 0.2s, filter 0.2s;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+      }
+      .game-slot:hover {
+        transform: scale(1.05);
+        filter: brightness(1.1);
+        z-index: 10;
+        border-color: #fbbf24;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #2a2a2a; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #5c4d3c; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #7f1d1d; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="src/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="src/index.tsx"></script>
+  </body>
+</html>
